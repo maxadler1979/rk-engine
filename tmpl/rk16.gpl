@@ -1,0 +1,20 @@
+GIMP Palette
+Name: RK86 color (KR1802IR1)
+Columns: 8
+# 16 цветов цветной платы РК (I B G R): рисуйте тайлы для Tiled только ими.
+# GIMP: Палитры > Импорт; Aseprite: Palette > Load Palette; LibreSprite, Pyxel Edit, Krita -- тоже .gpl.
+  0   0   0	0 black / чёрный
+128   0   0	1 dark red / тёмно-красный
+  0 128   0	2 dark green / тёмно-зелёный
+128 128   0	3 olive / оливковый
+  0   0 128	4 dark blue / тёмно-синий
+128   0 128	5 purple / фиолетовый
+  0 128 128	6 teal / бирюзовый
+128 128 128	7 grey / серый
+255   0   0	9 red / красный
+  0 255   0	10 lime / салатовый
+255 255   0	11 yellow / жёлтый
+  0   0 255	12 blue / синий
+255   0 255	13 magenta / малиновый
+  0 255 255	14 cyan / голубой
+255 255 255	15 white / белый

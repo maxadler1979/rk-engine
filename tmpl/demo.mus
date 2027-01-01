@@ -1,0 +1,12 @@
+; demo.mus -- ноты примера модуля SND (t_snd.asm, t_snd.c, sc_snd.c).
+; На ПК: node tools/rke.mjs snd tmpl/demo.mus --wav -- данные и WAV послушать.
+
+song demo                       ; своя мелодия, по кругу
+  t132 l8 q7 o4
+  | [c e g >c< g e]2 [d f a >d< a f]2
+    [e g b >e< b g] [f a >c f c< a]
+    g4 b4 >d4 {c <c>}2 r4< r4     ; { } -- два голоса через кадр
+
+sfx laser 5200-900 9            ; выстрел: вниз, 9 мс
+sfx coin 1100-3900 40           ; подбор: вверх
+sfx boom ~ 60                   ; взрыв: шум
