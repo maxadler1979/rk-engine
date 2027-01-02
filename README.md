@@ -6,6 +6,12 @@ RK Engine объединяет кадровый таймер, клавиатур
 
 [Скачать выпуск](https://github.com/maxadler1979/rk-engine/releases/latest) · [Руководство](doc/GUIDE.md) · [Разбор демо](doc/DEMO.md) · [Условия использования](LICENSE.md)
 
+## Северная Пальмира
+
+Для «Пальмиры» с BIOS А. Морозова доступен первый модуль ASM для режима 48 КБ. Он загружает шрифт в RAMFONT, настраивает ВГ75 и переключает видеостраницы через ВТ57. Диагностический пример запускается с SD.
+
+[Скачать PALTEST.RKL](https://raw.githubusercontent.com/maxadler1979/rk-engine/main/examples/palmira/PALTEST.RKL) · [Сборка, управление и интерфейс модуля](doc/PALMIRA.md)
+
 ## Запустить демо
 
 1. Скопируйте файлы из `RK-ENGINE-1.0.0-SD.zip` в отдельную папку SD-карты штатного РК‑86 с 32 КБ ОЗУ.

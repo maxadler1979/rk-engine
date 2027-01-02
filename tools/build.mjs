@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { ROOT, gen, libFor, rkr } from './rke.mjs';
 
 const out = path.join(ROOT, 'out');
@@ -54,8 +55,31 @@ function asmBuild(folder) {
   fs.writeFileSync(path.join(folder,'HELLO.RK'),rkr(data));
   console.log('HELLO.RK: '+data.length+' bytes');
 }
+function buildPalmira() {
+  const sourceDir = path.join(ROOT, 'examples', 'palmira');
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rke-palmira-'));
+  const folder = path.join(out, 'palmira');
+  const raw = path.join(tempDir, 'PALTEST.bin');
+  const target = path.join(folder, 'PALTEST.RKL');
+
+  try {
+    execFileSync(process.env.SJASMPLUS || executable('sjasmplus'), [
+      '--i8080', '--nologo', '--msg=war', '--raw=' + raw, 'paltest.asm',
+    ], { cwd: sourceDir, stdio: 'inherit' });
+    const tape = rkr(fs.readFileSync(raw), 0x1000);
+    // The Palmira RKL trailer has three zero bytes before E6.
+    const trailer = tape.length - 5;
+    const image = Buffer.concat([tape.subarray(0, trailer), Buffer.alloc(1), tape.subarray(trailer)]);
+    fs.mkdirSync(folder, { recursive: true });
+    fs.writeFileSync(target, image);
+    console.log('PALTEST.RKL: ' + image.length + ' bytes, load address $1000');
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+}
 const [command,...args]=process.argv.slice(2);
 if(command==='gen') gen();
+else if(command==='palmira') buildPalmira();
 else if(command==='cc'){
   const [name,...files]=args;
   if(!/^[A-Z0-9_]{1,8}$/i.test(name)||!files.length) throw Error('Usage: node tools/build.mjs cc NAME FILE.c [...]');
@@ -65,4 +89,4 @@ else if(command==='cc'){
   const sizes=Object.fromEntries(shipped.map(([name,files])=>[name,compile(name,files,folder)]));
   asmBuild(folder);
   fs.writeFileSync(path.join(out,'memory.json'),JSON.stringify(sizes,null,2)+'\n');
-}else throw Error('Usage: node tools/build.mjs [all|gen|cc NAME FILE.c ...]');
+}else throw Error('Usage: node tools/build.mjs [all|gen|palmira|cc NAME FILE.c ...]');
